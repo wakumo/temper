@@ -1,0 +1,15 @@
+steps:
+  - id: Build service image
+    name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --no-cache
+      - --tag
+      - '${_IMAGE}:$COMMIT_SHA'
+      - .
+
+images:
+  - '${_IMAGE}:$COMMIT_SHA'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
