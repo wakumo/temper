@@ -12,4 +12,5 @@ images:
   - '${_IMAGE}:$COMMIT_SHA'
 
 options:
+  pubsubTopic: projects/sumica-develop/topics/wakumo-dev-builds
   logging: CLOUD_LOGGING_ONLY
