@@ -5,12 +5,16 @@ steps:
       - build
       - --no-cache
       - --tag
-      - '${_IMAGE}:$COMMIT_SHA'
+      - '${_IMAGE}:${_RELEASE_TAG}'
       - .
 
 images:
-  - '${_IMAGE}:$COMMIT_SHA'
+  - '${_IMAGE}:${_RELEASE_TAG}'
+
+substitutions:
+  _RELEASE_TAG: 'dev-${COMMIT_SHA:0:12}-${BUILD_ID:0:8}${BUILD_ID:9:4}'
 
 options:
+  dynamicSubstitutions: true
   pubsubTopic: projects/sumica-develop/topics/wakumo-dev-builds
   logging: CLOUD_LOGGING_ONLY
