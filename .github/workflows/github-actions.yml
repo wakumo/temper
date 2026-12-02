@@ -1,10 +1,9 @@
 name: test
 on:
   push:
-    branches: [main]
-    tags: [v*]
+    branches: [release, develop, prod]
   pull_request:
-    branches: [main]
+    branches: [release, develop, prod]
 env:
   # Pinned libmdbx predates C23; newer GCC defaults break its noreturn macro.
   CFLAGS: -std=gnu17
